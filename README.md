@@ -188,4 +188,26 @@ The final model had slightly lower errors than the baseline. However, RMSE decre
 
 ---
 
+## Fairness Analysis
 
+### Groups and Evaluation Metric
+
+I checked whether the final model predicts ratings equally well for recipes taking 30 minutes or less or the recipes taking more than 30 minutes. I used only the recipes in the test set and my evaluation metric was RMSE.
+
+### Hypotheses
+
+Null hypothesis: The model performs equally well for both groups. Any observed difference in RMSE is due to random chance.
+Alternative hypothesis: The model’s RMSE differs between the two groups.
+
+### Test Statistic and Method
+
+I used the absolute difference between the two group RMSE values as the test statistic. I chose a significance level of 0.05 and performed 10,000 permutations, using a random seed - 80. I kept the final model and its predictions fixed and for each permutation, I shuffled the squared prediction errors in the groups while keeping their sizes the same, and then I calculated the absolute difference in RMSE.
+
+### Results and Conclusion
+
+| Preparation-time group | RMSE |
+|---|---:|
+| 30 minutes or less | 0.62 |
+| More than 30 minutes | 0.66 |
+
+The observed absolute difference in RMSE was approximately 0.0458, and the p-value was approximately 0.0054. Since the p-value is below 0.05, I reject the null hypothesis. There is evidence that the model performs differently across the groups, with larger errors for recipes which take more than 30 minutes.
