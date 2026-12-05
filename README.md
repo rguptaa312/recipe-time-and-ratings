@@ -37,7 +37,7 @@ The table shows the first five rows of the cleaned data:
 
 I examined the distribution of average recipe ratings to understand how users generally rate recipes.
 
-<iframe src = "Avg-recipe-rating.html" title = "Distribution of Average Recipe Ratings" width = "600" height = "520" frameborder="0" ></iframe>
+<iframe src = "Avg-recipe-rating.html" title = "Distribution of Average Recipe Ratings" width = "590" height = "520" frameborder="0" ></iframe>
 
 Average ratings are concentrated near five stars, with a mean of approximately 4.6 and a median of 5. This shows that high ratings are common in the dataset.
 
@@ -45,7 +45,7 @@ Average ratings are concentrated near five stars, with a mean of approximately 4
 
 To investigate the relationship between preparation time and ratings, I divided recipes into two groups: recipes taking 30 minutes or less and recipes taking more than 30 minutes.
 
-<iframe src="ratings-by-time.html" title="Average ratings by preparation time" width="100%" height="520" frameborder="0" ></iframe>
+<iframe src="ratings-by-time.html" title="Average ratings by preparation time" width="590" height="520" frameborder="0" ></iframe>
 
 Both groups have a median rating of 5 stars, and their rating distributions overlap substantially. Recipes taking 30 minutes or less have a slightly higher mean rating, hence suggesting that longer preparation times are not necessarily related with higher ratings.
 
@@ -81,13 +81,7 @@ Alternative hypothesis: Missingness in average_rating depends on the number of r
 
 I used the absolute difference of mean step counts as the test statistic. This would measure whether recipes with missing ratings tend to have more or fewer steps than recipes with available ratings. The observed absolute difference was approximately 1.493, and the permutation test produced a p-value of approximately 0.0010. Since this is below 0.05, I reject the null hypothesis. There is evidence that rating missingness is associated with the number of recipe steps and the recipes without available average ratings tend to have more steps.
 
-<iframe
-  src="missingness.html"
-  title="Recipe step counts by average rating availability"
-  width="100%"
-  height="520"
-  frameborder="0"
-></iframe>
+<iframe src="missingness.html" title="Recipe step counts by average rating availability" width="590" height="520" frameborder="0" ></iframe>
 
 ### Recipe Submission Weekday
 
@@ -98,4 +92,21 @@ I took submission weekday from the submitted column. This shows when the recipe 
 
 ---
 
+## Hypothesis Testing
 
+I tested whether recipes taking more than 30 minutes receive different mean average ratings from recipes taking 30 minutes or less. I included only recipes with positive preparation times and available average ratings.
+
+### Hypotheses
+
+Null hypothesis: Recipes taking more than 30 minutes and recipes taking 30 minutes or less have the same mean average rating.
+Alternative hypothesis: The two groups have different mean average ratings.
+
+### Test Statistic and Method
+
+I used the absolute difference between the two group means as the test statistic. This helps measure the size of the difference in ratings and allows the test to detect a difference in either direction. I chose a significance level of 0.05 and performed a two sided permutation test with 10,000 permutations, using a random seed - 80. For each permutation, I randomly shuffled ratings in the two groups while preserving their original sizes. I then calculated the absolute difference in mean ratings. This produced a distribution of the differences under the null hypothesis.
+
+### Results and Conclusion
+
+Recipes taking 30 minutes or less had a mean average rating of approximately 4.64, compared with 4.61 for recipes taking more than 30 minutes. The observed absolute difference was 0.03. None of the 10,000 permuted differences was at least as large as the observed difference. After using the correction the p-value was approximately 0.000100.
+
+Since the p-value is below 0.05, I reject the null hypothesis. There is evidence that mean ratings differ between the groups, with quicker recipes receiving slightly higher ratings. However, the difference is only about 0.035 stars, so its practical size is small. This result does not establish that reducing preparation time would improve a recipe’s rating.
