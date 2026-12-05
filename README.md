@@ -152,5 +152,40 @@ For the final model, I will add features and try a random forest to capture more
 
 ---
 
+## Final Model
+
+### Model and Features
+
+My final model is a random forest regressor and it combines predictions from many decision trees and can find more complicated patterns than linear regression. It uses the number of ingredients and steps, along with three new features:
+
+| New feature | Calculation | Why I included it |
+|---|---|---|
+| Log preparation time | log(1 + minutes) | Expresses preparation times on a smaller scale and can show difference in a tree model. |
+| Steps per ingredient | n_steps / n_ingredients | Shows how many instructions there are compared with the number of ingredients to explain complexity. |
+| Minutes per step | minutes / n_steps | Larger values could show longer preparation and waiting periods. |
+
+All five features are quantitative and will be available when a recipe is posted. Since there are only quantitative values, no categorical encoding is needed. I used a single scikit-learn Pipeline to create the features and train the model.
+
+### Choosing the Settings
+
+I tested different values for maximum depth which limits the size and complexity of each tree and minimum samples per leaf which stops the model from making predictions based on very small groups of recipes. I used GridSearchCV to compare the settings through three fold cross validation. For each combination, it trained on two parts of the training data and checked predictions on the remaining part, rotating through all three parts. I selected the combination with the lowest average validation RMSE.
+
+| Setting | Values tested | Selected value |
+|---|---|---:|
+| max_depth | 5, 10, 15 | 5 |
+| min_samples_leaf | 10, 30 | 30 |
+
+The forest used 100 trees and a random seed - 80. Its best average validation RMSE was approximately 0.6397. The selected model was then trained on the full training set and evaluated on the same test set as the baseline.
+
+### Results
+
+| Model | Test RMSE | Test MAE |
+|---|---:|---:|
+| Baseline linear regression | 0.6421 | 0.4677 |
+| Final random forest | 0.6414 | 0.4657 |
+
+The final model had slightly lower errors than the baseline. However, RMSE decreased by only about 0.0007, hence the improvement was really small.But we can notice that the new features and random forest helped a little, still these recipe details provide limited information for predicting average ratings.
+
+---
 
 
