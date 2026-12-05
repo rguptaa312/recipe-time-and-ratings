@@ -37,9 +37,9 @@ The table shows the first five rows of the cleaned data:
 
 I examined the distribution of average recipe ratings to understand how users generally rate recipes.
 
-<iframe src = "Avg-recipe-rating.html" title = "Distribution of Average Recipe Ratings" width = "100%" height = "520" frameborder="0" ></iframe>
+<iframe src = "Avg-recipe-rating.html" title = "Distribution of Average Recipe Ratings" width = "600" height = "520" frameborder="0" ></iframe>
 
-Average ratings are concentrated near five stars, with a mean of approximately 4.625 and a median of 5. This shows that high ratings are common in the dataset and provides context for evaluating how well a model predicts ratings.
+Average ratings are concentrated near five stars, with a mean of approximately 4.6 and a median of 5. This shows that high ratings are common in the dataset.
 
 ### Bivariate Analysis
 
@@ -47,7 +47,7 @@ To investigate the relationship between preparation time and ratings, I divided 
 
 <iframe src="ratings-by-time.html" title="Average ratings by preparation time" width="100%" height="520" frameborder="0" ></iframe>
 
-Both groups have a median rating of 5 stars, and their rating distributions overlap substantially. Recipes taking 30 minutes or less have a slightly higher mean rating, suggesting that longer preparation times are not necessarily associated with higher ratings.
+Both groups have a median rating of 5 stars, and their rating distributions overlap substantially. Recipes taking 30 minutes or less have a slightly higher mean rating, hence suggesting that longer preparation times are not necessarily related with higher ratings.
 
 ### Grouped Summary
 
@@ -59,3 +59,43 @@ I grouped recipes by the preparation time categories and calculated the number o
 | More than 30 minutes | 44,754 | 4.61 | 5.0 |
 
 Quicker recipes have an average rating approximately 0.03 stars higher than the longer recipes. This difference is small, and both groups have received high ratings overall. The comparison motivates a hypothesis test to assess whether the observed difference could reasonably arise by chance.
+
+---
+
+## Assessment of Missingness
+
+### Possible NMAR Missingness
+
+The average_rating column is missing for several recipes, these recipes do not have any available nonzero ratings. Average ratings could be NMAR, meaning that missingness could depend on the unavailable ratings themselves. For example, user satisfaction with a recipe might influence whether they leave a rating. Users who feel indifferent or dissatisfied could choose not to rate it, hence making the available ratings an incomplete representation. This is a possible explanation for the missingness, rather than a conclusion established by the dataset. Additional information such as feedback from people who did not submit ratings, could help explain missingness through observed variables.
+
+### Missingness Dependency Tests
+
+I investigated whether missingness in average_rating is associated with two other variables: the number of recipe steps and the recipe’s submission weekday.
+
+For both the tests, I used 1,000 permutations, a random seed - 80, and a significance level of 0.05. I shuffled values within recipes with missing and available average ratings while preserving the sizes of the two groups.
+
+### Number of Recipe Steps
+
+Null hypothesis: Missingness in average_rating is independent of the number of recipe steps.
+Alternative hypothesis: Missingness in average_rating depends on the number of recipe steps.
+
+I used the absolute difference of mean step counts as the test statistic. This would measure whether recipes with missing ratings tend to have more or fewer steps than recipes with available ratings. The observed absolute difference was approximately 1.493, and the permutation test produced a p-value of approximately 0.0010. Since this is below 0.05, I reject the null hypothesis. There is evidence that rating missingness is associated with the number of recipe steps and the recipes without available average ratings tend to have more steps.
+
+<iframe
+  src="missingness.html"
+  title="Recipe step counts by average rating availability"
+  width="100%"
+  height="520"
+  frameborder="0"
+></iframe>
+
+### Recipe Submission Weekday
+
+Null hypothesis: Missingness in average_rating is independent of the weekday on which the recipe was submitted.
+Alternative hypothesis: Missingness in average_rating depends on the recipe’s submission weekday.
+
+I took submission weekday from the submitted column. This shows when the recipe was posted, rather than when a user reviewed it. Since weekdays are categorical, I used total variation distance to compare the distributions of submission weekdays in recipes with missing and available ratings. A larger TVD indicates a greater difference between the distributions. The observed TVD was approximately 0.0224, and the permutation test produced a p-value of approximately 0.2587. Since this is above 0.05, I fail to reject the null hypothesis. This test does not confirm that rating missingness depends on submission weekday.
+
+---
+
+
