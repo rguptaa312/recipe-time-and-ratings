@@ -9,7 +9,7 @@ Do recipes which take more than 30 minutes have different average user ratings f
 
 People tend to spend on recipes expecting a better result. I decided to test whether longer preparation times are associated with high user ratings, and also test whether the characteristics for a specific recipe can help predict those ratings.
 
-My dataset has 83,782 recipes and 731,927 interactions.
+The dataset I chose has 83,782 recipes and 731,927 interactions.
 
 ___
 
@@ -37,6 +37,7 @@ The table shows the first five rows of the cleaned data:
 
 I examined the distribution of average recipe ratings to understand how users generally rate recipes.
 
+<iframe src = "Avg-recipe-rating.html" title = "Distribution of Average Recipe Ratings" width = "100%" height = "520" frameborder="0" ></iframe>
 
 Average ratings are concentrated near five stars, with a mean of approximately 4.625 and a median of 5. This shows that high ratings are common in the dataset and provides context for evaluating how well a model predicts ratings.
 
@@ -44,6 +45,7 @@ Average ratings are concentrated near five stars, with a mean of approximately 4
 
 To investigate the relationship between preparation time and ratings, I divided recipes into two groups: recipes taking 30 minutes or less and recipes taking more than 30 minutes.
 
+<iframe src="ratings-by-time.html" title="Average ratings by preparation time" width="100%" height="520" frameborder="0" ></iframe>
 
 Both groups have a median rating of 5 stars, and their rating distributions overlap substantially. Recipes taking 30 minutes or less have a slightly higher mean rating, suggesting that longer preparation times are not necessarily associated with higher ratings.
 
