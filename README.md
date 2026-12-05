@@ -110,3 +110,26 @@ I used the absolute difference between the two group means as the test statistic
 Recipes taking 30 minutes or less had a mean average rating of approximately 4.64, compared with 4.61 for recipes taking more than 30 minutes. The observed absolute difference was 0.03. None of the 10,000 permuted differences was at least as large as the observed difference. After using the correction the p-value was approximately 0.000100.
 
 Since the p-value is below 0.05, I reject the null hypothesis. There is evidence that mean ratings differ between the groups, with quicker recipes receiving slightly higher ratings. However, the difference is only about 0.035 stars, so its practical size is small. This result does not establish that reducing preparation time would improve a recipe’s rating.
+
+---
+
+## Framing a Prediction Problem
+
+### Prediction Target
+
+My goal is to predict a recipe’s average user rating, using information available when the recipe is published. This is a regression problem because average ratings are numerical and can include fractional values. The target is the mean of each recipe’s available nonzero ratings. This builds on my earlier analysis by questioning whether preparation time and other recipe details can be used as a source for predicting individual recipe ratings.
+
+### Information Available
+
+The reported preparation time in minutes, ingredient count, and step count are available when a recipe is published. These can therefore be used for predictions. I exclude the other information collected after publication from the predictors. I include recipes with positive preparation times and observed average ratings. Recipes with missing target values are excluded rather than being assigned artificial ratings, leaving the rest of the recipes for modeling.
+
+### Evaluation Metric and Data Split
+
+My primary evaluation metric is root mean squared error (RMSE). It measures prediction error in ratings and gives greater weight to large errors than mean absolute error (MAE). This is useful because substantially overestimating a poorly rated recipe would be a prediction mistake. I also report MAE as a secondary metric.
+
+I use an 80% training and 20% test split, with a random seed - 80. The baseline and final models use the same split so their test performance can be compared fairly. I choose the final model’s settings through cross-validation using only the training data. Since recipes without ratings are excluded, the results may not apply equally well to unrated recipes. Similarly, ratings based on only a few reviews may also be less accurate.
+
+---
+
+
+
