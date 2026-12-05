@@ -131,5 +131,26 @@ I use an 80% training and 20% test split, with a random seed - 80. The baseline 
 
 ---
 
+## Baseline Model
+
+### Model and Features
+
+My baseline is a linear regression model which predicts the average_rating using preparation time and number of ingredients. Since, Both features are quantitative and there are no ordinal or nominal features, hence no categorical encoding is needed. I used a scikit-learn Pipeline with a ColumnTransformer to select the columns and a LinearRegression model to make the predictions. I trained the model on the training set and checked its performance on the test set which I set in the split.
+
+### Results
+
+I checked whether the model performed better than simply predicting the training set mean rating for every recipe.
+
+| Model | Test RMSE | Test MAE |
+|---|---:|---:|
+| Training-mean predictor | 0.64 | 0.47 |
+| Baseline linear regression | 0.64 | 0.47 |
+
+The baseline’s test RMSE was approximately 0.6421, and its test MAE was about 0.4677. It performed almost the same as always predicting the mean rating. I therefore consider it a weak baseline model. Hence the preparation time and number of ingredients did not help this linear model make better predictions.
+
+For the final model, I will add features and try a random forest to capture more complicated relationships.
+
+---
+
 
 
